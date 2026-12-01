@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Essential for responsive layouts on mobile and tablet screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tejasvi Dagar | AI & ML Student Portfolio</title>
+
+    <!-- Google Font: Inter for clean, modern, and readable typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        
+        :root {
+            
+            --bg-primary: #f2f9f5;           /* Main soft mint page background */
+            --bg-secondary: #e4f3eb;         /* Slightly deeper sage section background */
+            --card-bg: #ffffff;              /* Crisp white card background */
+            --card-border: rgba(16, 185, 129, 0.22);
+
+            
+            --accent-primary: #10b981;       /* Vibrant Emerald Green */
+            --accent-secondary: #059669;     /* Medium Forest Green */
+            --accent-dark: #047857;          /* Deep Forest Green */
+            --gradient-green: linear-gradient(135deg, #10b981, #047857);
+
+           
+            --text-main: #064e3b;            /* Deep Forest Ink */
+            --text-muted: #374151;           /* Readable Slate Gray */
+
+            /* Layout & Animation Tokens */
+            --max-width: 1100px;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --shadow-soft: 0 10px 30px rgba(6, 78, 59, 0.06);
+            --shadow-hover: 0 16px 36px rgba(16, 185, 129, 0.16);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling when clicking nav links */
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+
+        body {
+            overflow-x: hidden; /* Prevents unwanted horizontal scrolling on mobile */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Reusable Container to center content with responsive side padding */
+        .container {
+            width: 90%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        /* Consistent vertical padding for every major section */
+        section {
+            padding: 5.5rem 0;
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3.5rem auto;
+            font-size: 1.05rem;
+        }
+
+        .text-gradient {
+            background: var(--gradient-green);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(242, 249, 245, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--accent-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-dark);
+        }
+
+        /* Subtle underline animation on hover */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--gradient-green);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .hero {
+            min-height: 84vh;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.14), transparent 45%),
+                radial-gradient(circle at 15% 75%, rgba(4, 120, 87, 0.08), transparent 45%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: var(--accent-dark);
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .hero-title {
+            font-size: 3.25rem;
+            line-height: 1.15;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 540px;
+        }
+
+        /* Hero Call-To-Action Buttons */
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem 1.75rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--gradient-green);
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-3px);
+        }
+
+        .hero-card {
+            background: #064e3b;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: 0 20px 40px rgba(6, 78, 59, 0.16);
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .window-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+
+        .code-snippet {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.92rem;
+            color: #ecfdf5;
+            line-height: 1.75;
+            overflow-x: auto;
+        }
+
+        .code-keyword { color: #6ee7b7; font-weight: bold; }
+        .code-string { color: #a7f3d0; }
+        .code-prop { color: #34d399; }
+        .about {
+            background-color: var(--bg-secondary);
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 2.75rem;
+            box-shadow: var(--shadow-soft);
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .about-card p {
+            color: var(--text-muted);
+            font-size: 1.08rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .about-card p:last-of-type {
+            margin-bottom: 1.75rem;
+        }
+
+        .highlight-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .highlight-pill {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--accent-dark);
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .skills-grid {
+            display: grid;
+            /* Automatically creates as many columns as fit cleanly (min 240px) */
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .skill-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .skill-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           7. PROJECTS SECTION (CLEAN 2-COLUMN LAYOUT)
+           ========================================================================== */
+        .projects {
+            background-color: var(--bg-secondary);
+        }
+
+        .projects-grid {
+            display: grid;
+            /* Clean 2-column layout on desktop, stacks to 1 column on mobile */
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-dark);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-banner {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(4, 120, 87, 0.1));
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .project-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.14);
+            color: var(--accent-dark);
+        }
+
+        .project-content h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .project-content p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--accent-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            color: var(--accent-dark);
+            gap: 0.65rem;
+        }
+
+        /* ==========================================================================
+           8. CONTACT SECTION & FOOTER
+           ========================================================================== */
+        .contact-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 3.25rem 2rem;
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-box h2 {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-box p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .social-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            background: var(--bg-primary);
+            border: 1px solid var(--card-border);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: var(--gradient-green);
+            color: #ffffff;
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: var(--bg-primary);
+        }
+
+        /* ==========================================================================
+           9. RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+           ========================================================================== */
+        @media (max-width: 860px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-card {
+                text-align: left;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr; /* Stack project cards on smaller screens */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .nav-links {
+                gap: 1.25rem;
+            }
+
+            .hero-title {
+                font-size: 2.35rem;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .about-card {
+                padding: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         1. STICKY GLASSMORPHIC NAVIGATION BAR
+         ====================================================================== -->
+    <header>
+        <div class="container navbar">
+            <!-- Brand / Name Logo -->
+            <a href="#" class="logo">Tejasvi<span>.dev</span></a>
+
+            <!-- Navigation Links -->
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================================================================
+             2. HERO SECTION
+             ================================================================== -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <!-- Left Column: Intro Text & CTA Buttons -->
+                <div>
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        1st Year B.Tech Student • AI & ML
+                    </div>
+
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="text-gradient">Tejasvi Dagar</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        A curious first-year B.Tech student specializing in Artificial Intelligence & Machine Learning. I love building practical solutions with Python, JavaScript, and smart hardware, and I am always excited to learn new technologies.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Beginner-Friendly Developer Profile Card -->
+                <div class="hero-card" aria-label="Developer profile summary">
+                    <div class="window-dots">
+                        <span class="dot-red"></span>
+                        <span class="dot-yellow"></span>
+                        <span class="dot-green"></span>
+                    </div>
+                    <pre class="code-snippet"><code><span class="code-keyword">const</span> tejasvi = {
+  <span class="code-prop">degree</span>: <span class="code-string">"B.Tech (AI & ML)"</span>,
+  <span class="code-prop">year</span>: <span class="code-string">"1st Year Undergraduate"</span>,
+  <span class="code-prop">favorites</span>: [<span class="code-string">"Python"</span>, <span class="code-string">"JavaScript"</span>],
+  <span class="code-prop">mindset</span>: <span class="code-string">"Always open to learning"</span>
+};</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             3. ABOUT ME SECTION
+             ================================================================== -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">About <span class="text-gradient">Me</span></h2>
+                <p class="section-subtitle">A quick look at my academic journey, interests, and what drives me to build.</p>
+
+                <div class="about-card">
+                    <p>
+                        Hello! I'm <strong>Tejasvi Dagar</strong>, currently in my first year of B.Tech specializing in <strong>Artificial Intelligence and Machine Learning</strong>. Starting my engineering journey has sparked a deep interest in how intelligent software and connected devices can solve everyday problems.
+                    </p>
+                    <p>
+                        Whether I am writing clean Python scripts to analyze data, crafting interactive web pages with JavaScript, or experimenting with IoT sensors, I enjoy learning step-by-step by building real projects. I am always open to collaborating, exploring new tools, and growing as a developer.
+                    </p>
+
+                    <!-- Quick Interest Tags -->
+                    <div class="highlight-pills">
+                        <span class="highlight-pill">🤖 AI & ML Enthusiast</span>
+                        <span class="highlight-pill">🐍 Python Lover</span>
+                        <span class="highlight-pill">⚡ JavaScript Explorer</span>
+                        <span class="highlight-pill">🌱 Continuous Learner</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             4. SKILLS GRID SECTION
+             ================================================================== -->
+        <section id="skills">
+            <div class="container">
+                <h2 class="section-title">My <span class="text-gradient">Skills</span></h2>
+                <p class="section-subtitle">Core languages and foundational technologies I am actively learning and applying.</p>
+
+                <div class="skills-grid">
+                    <!-- Skill 1: Python -->
+                    <div class="skill-card">
+                        <span class="skill-icon">🐍</span>
+                        <h3>Python</h3>
+                        <p>Writing clean scripts, working with data structures, and exploring data analysis libraries for AI & ML workflows.</p>
+                    </div>
+
+                    <!-- Skill 2: JavaScript -->
+                    <div class="skill-card">
+                        <span class="skill-icon">⚡</span>
+                        <h3>JavaScript</h3>
+                        <p>Adding interactivity, dynamic charts, and responsive logic to modern web applications.</p>
+                    </div>
+
+                    <!-- Skill 3: AI & ML Fundamentals -->
+                    <div class="skill-card">
+                        <span class="skill-icon">🧠</span>
+                        <h3>AI & ML Fundamentals</h3>
+                        <p>Building strong foundations in linear algebra, probability, data preprocessing, and introductory machine learning models.</p>
+                    </div>
+
+                    <!-- Skill 4: IoT Basics -->
+                    <div class="skill-card">
+                        <span class="skill-icon">🌡️</span>
+                        <h3>IoT Basics</h3>
+                        <p>Connecting temperature sensors and microcontrollers to automate real-world hardware tasks.</p>
+                    </div>
+
+                    <!-- Skill 5: HTML5 & CSS3 -->
+                    <div class="skill-card">
+                        <span class="skill-icon">🎨</span>
+                        <h3>HTML5 & CSS3</h3>
+                        <p>Structuring semantic, accessible web pages styled with Flexbox, CSS Grid, and responsive design principles.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             5. PROJECTS SECTION (STRICTLY 2 FEATURED PROJECTS)
+             ================================================================== -->
+        <section id="projects" class="projects">
+            <div class="container">
+                <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
+                <p class="section-subtitle">Hands-on projects combining IoT hardware automation and Python/JavaScript data visualization.</p>
+
+                <div class="projects-grid">
+                    <!-- Project 1: Smart Delivery Box (IoT) -->
+                    <article class="project-card">
+                        <div class="project-banner">🍱</div>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="project-tag">IoT</span>
+                                <span class="project-tag">Temperature Sensors</span>
+                                <span class="project-tag">Automated Heating</span>
+                            </div>
+                            <h3>Smart Delivery Box</h3>
+                            <p>
+                                An IoT-enabled insulated delivery box engineered to keep food hot, fresh, and savoury during transit. Uses real-time temperature sensors and automated heating control to maintain optimal warmth until doorstep delivery.
+                            </p>
+                            <!-- Tip: Replace '#contact' with your GitHub repository or demo link -->
+                            <a href="#contact" class="project-link">View Project Details →</a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Student Grade Visualizer -->
+                    <article class="project-card">
+                        <div class="project-banner">📊</div>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="project-tag">Python</span>
+                                <span class="project-tag">JavaScript</span>
+                                <span class="project-tag">Data Visualization</span>
+                            </div>
+                            <h3>Student Grade Visualizer</h3>
+                            <p>
+                                A beginner-friendly Python and JavaScript tool that processes student exam records and transforms raw scores into clean, interactive visual charts to easily spot subject strengths and performance trends.
+                            </p>
+                            <!-- Tip: Replace '#contact' with your GitHub repository link -->
+                            <a href="#contact" class="project-link">View Source Code →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             6. CONTACT SECTION
+             ================================================================== -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-box">
+                    <h2>Let's <span class="text-gradient">Connect</span></h2>
+                    <p>
+                        I am always open to learning new things, discussing AI/ML or IoT ideas, and collaborating on beginner-friendly projects. Feel free to reach out!
+                    </p>
+
+                    <!-- Replace these href links with your real Email, GitHub, and LinkedIn URLs -->
+                    <div class="social-links">
+                        <a href="mailto:tejasvi.dagar@example.com" class="social-btn">✉️ Email Me</a>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-btn">💻 GitHub</a>
+                        <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-btn">🔗 LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         7. FOOTER
+         ====================================================================== -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Tejasvi Dagar • Built with HTML5 & CSS3 • Always Learning 🌱</p>
+        </div>
+    </footer>
+
+</body>
+</html>
